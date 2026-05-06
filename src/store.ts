@@ -47,6 +47,7 @@ const defaultDonetype : DoneType[] = [
     title: '延後',
   },
 ]
+//尋找最新id、order排序、
 export const useSavedata = create<SaveDataState>()(
   persist(
     (set) => ({
@@ -83,7 +84,6 @@ export const useSavedata = create<SaveDataState>()(
         tasks: state.appData.tasks.filter((t) => t.id !== id)
         }
       })),
-
       // 更新設定的範例
       updateSettings: (newSettings) => set((state) => ({
         appData: {

@@ -21,7 +21,7 @@ export type Session = {
 };
 
 export type Task = {
-  id: string;           // number 
+  id: string;           // uuid 
   parentId: string | null; // null = 頂層任務
   title: string;
   note: string;

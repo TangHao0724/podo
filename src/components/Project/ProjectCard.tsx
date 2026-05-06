@@ -25,7 +25,7 @@ export function ProjectCard(task :Props) {
     ).find(t => t.id === task.mainTask.doneTypeId);
 
     return (
-    <Card className="w-full max-w-sm">
+    <Card className="w-64 max-w-sm">
       <CardHeader>
         <CardAction>
             <Badge variant="default">{currentStatus?.title ?? "進行中"}</Badge> 
