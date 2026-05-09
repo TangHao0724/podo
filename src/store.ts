@@ -17,7 +17,7 @@ const defaultCountType : CountType[] = [
     label: '25/5',
     workTime: 25,
     restTime: 5,
-    allStop: 2,
+    allStops: 2,
     stopSec: 120
   },
   {
@@ -25,7 +25,7 @@ const defaultCountType : CountType[] = [
     label: '50/10',
     workTime: 50,
     restTime: 10,
-    allStop: 4,
+    allStops: 4,
     stopSec: 120
   },
 ];

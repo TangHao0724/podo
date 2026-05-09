@@ -21,8 +21,9 @@ export function NewProjectDialog() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-        <DialogTrigger >
-          <Button size="icon-lg" variant="default" className="max-w-full"><SlNote /></Button>
+        <DialogTrigger render={<Button size="lg" variant="default" className="max-w-full">
+            <SlNote />新增專案
+          </Button> }>
         </DialogTrigger>
         <DialogContent className="sm:max-w-sm">
           <DialogHeader>
@@ -55,6 +56,7 @@ export function NewProjectDialog() {
                     createdAt:new Date().toISOString(),
                     scheduledDate:null, 
                     estimatedSessions:0,// 父任務的預計番茄中為子任務的預計加總，所以當添加子任務時父任務的也需更動
+                    countTypeId : null,
                     doneTypeId: null,
                     sessions:[],
                     order: (tasks.length > 0 ? Math.max(...tasks.map(t => t.order)) : 0) + 1

@@ -3,7 +3,7 @@ export type CountType = {
   label: string;       // "50/10" | "25/5"
   workTime: number;    // 分鐘
   restTime: number;    // 分鐘
-  allStop: number;     // 允許暫停次數
+  allStops: number;     // 允許暫停次數
   stopSec: number;     //暫停秒數
 };
 
@@ -13,7 +13,6 @@ export type DoneType = {
 };
 
 export type Session = {
-  countTypeId: number; // 參照 CountType
   startAt: string;     // ISO string
   endAt: string;
   completed: boolean;  // 是否完整跑完（未中斷）
@@ -29,10 +28,14 @@ export type Task = {
   scheduledDate: string | null; // "2026-04-30" 給日曆用
   estimatedSessions: number;    // 預計幾個番茄鐘
   sessions: Session[];          // 實際執行記錄（複數）
+  countTypeId: number| null; // 參照 CountType
   doneTypeId: number | null;    // null = 進行中
   order: number;                // 排序用
 };
 
+export type TaskNode = Task & {
+  children: TaskNode[];
+};
 // 最終儲存格式
 export type AppData = {
   version: number;              // schema 版本，migration 用

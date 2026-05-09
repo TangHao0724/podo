@@ -10,8 +10,8 @@ function App() {
   const  [currentPage , setCurrentPage] = useState<Page>('project');
 
   return (
-    <div className="flex flex-col h-screen ">
-      <main className="flex-1 overflow-y-auto">
+    <div className="flex flex-col h-screen w-full overflow-hidden ">
+      <main className="flex-1  w-full overflow-hidden">
           {currentPage === 'project' && <ProjectPage />}
           {currentPage === 'schedule' && <SchedulePage />}
           {currentPage === 'timer' && <TimerPage />}
