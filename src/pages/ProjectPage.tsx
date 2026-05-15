@@ -8,6 +8,7 @@ import { NewProjectDialog } from "../components/Project/NewProjectDialog";
 import { ProjectCard } from "../components/Project/ProjectCard";
 import { SideData } from "../components/Project/SideData";
 
+
 export function ProjectPage(){
     const appData = useSavedata((state) => state.appData);
     const filteredTasks = getRootTasks(appData.tasks);
@@ -24,7 +25,7 @@ export function ProjectPage(){
                         : 'grid-cols-[repeat(auto-fill,minmax(290px,1fr))]'
                         }`}>
                             {filteredTasks.map((item) => (
-                            <ProjectCard mainTask={item}  onClick={(task) => {
+                            <ProjectCard key={item.id} mainTask={item}  onClick={(task) => {
                                 setSelectedProject(task);
                             }}></ProjectCard>
                             ))}

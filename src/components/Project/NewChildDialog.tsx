@@ -34,7 +34,7 @@ export function NewChildDialog(props :Props) {
       title:"未命名任務",
       note:"",
       createdAt: new Date().toISOString(),
-      scheduledDate: null,
+      scheduledAt: null,
       estimatedSessions: 0,
       countTypeId: 0,
       doneTypeId: null,

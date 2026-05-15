@@ -13,9 +13,10 @@ export type DoneType = {
 };
 
 export type Session = {
+  countTypeId :number,
   startAt: string;     // ISO string
   endAt: string;
-  completed: boolean;  // 是否完整跑完（未中斷）
+  completed: boolean |null;  // 是否完整跑完（未中斷）null為未執行
   StopTimes: number;
 };
 
@@ -25,7 +26,7 @@ export type Task = {
   title: string;
   note: string;
   createdAt: string;
-  scheduledDate: string | null; // "2026-04-30" 給日曆用
+  scheduledAt: string | null; // "2026-04-30" 給日曆用
   estimatedSessions: number;    // 預計幾個番茄鐘
   sessions: Session[];          // 實際執行記錄（複數）
   countTypeId: number| null; // 參照 CountType

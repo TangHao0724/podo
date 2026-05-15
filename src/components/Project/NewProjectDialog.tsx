@@ -54,7 +54,7 @@ export function NewProjectDialog() {
                     title: data.title,
                     note: data.note,
                     createdAt:new Date().toISOString(),
-                    scheduledDate:null, 
+                    scheduledAt:null, 
                     estimatedSessions:0,// 父任務的預計番茄中為子任務的預計加總，所以當添加子任務時父任務的也需更動
                     countTypeId : null,
                     doneTypeId: null,

@@ -1,5 +1,5 @@
 import {create} from "zustand";
-import type {AppData ,Task , CountType , DoneType} from "./type"
+import type {AppData ,Task , CountType , DoneType, Session} from "./type"
 import { persist, createJSONStorage } from 'zustand/middleware'
 
 interface SaveDataState {
@@ -10,6 +10,9 @@ interface SaveDataState {
   deleteTask: (id: string) => void;   
   //setting                       
   updateSettings: (newSettings: AppData['settings']) => void;
+  importData: (data: AppData) => void;
+  addSession: (taskId: string, session: Session) => void;
+  removeSession: (taskId: string, sessionStartAt: string) => void;
 }
 const defaultCountType : CountType[] = [
   {
@@ -17,7 +20,7 @@ const defaultCountType : CountType[] = [
     label: '25/5',
     workTime: 25,
     restTime: 5,
-    allStops: 2,
+    allStops: 321,
     stopSec: 120
   },
   {
@@ -25,7 +28,7 @@ const defaultCountType : CountType[] = [
     label: '50/10',
     workTime: 50,
     restTime: 10,
-    allStops: 4,
+    allStops: 123,
     stopSec: 120
   },
 ];
@@ -91,6 +94,30 @@ export const useSavedata = create<SaveDataState>()(
           settings: { ...state.appData.settings, ...newSettings }
         }
       })),
+      importData: (data) => set({ appData: data }),
+      addSession: (taskId: string, session: Session) =>
+        set(state => ({
+          appData: {
+            ...state.appData,
+            tasks: state.appData.tasks.map(t =>
+              t.id === taskId
+                ? { ...t, sessions: [...t.sessions, session] }
+                : t
+            )
+          }
+        })),
+
+      removeSession: (taskId: string, sessionStartAt: string) =>
+        set(state => ({
+          appData: {
+            ...state.appData,
+            tasks: state.appData.tasks.map(t =>
+              t.id === taskId
+                ? { ...t, sessions: t.sessions.filter(s => s.startAt !== sessionStartAt) }
+                : t
+            )
+          }
+        })),
     }),
     {
       name: 'podo-SaveData',

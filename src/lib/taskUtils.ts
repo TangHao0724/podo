@@ -1,6 +1,6 @@
 // src/lib/taskUtils.ts
 
-import type { CountType, Task, TaskNode } from "../type"
+import type { Task, TaskNode } from "../type"
 
 // 樹狀結構
 export function buildTaskTree(tasks: Task[]): TaskNode[]{
@@ -58,6 +58,6 @@ export function sumChildSessions(tasks: Task[], parentId: string): number {
 
 // 依 scheduledDate 取得當日任務
 export function getTasksByDate(tasks: Task[], date: string): Task[] {
-  return tasks.filter(t => t.scheduledDate === date)
+  return tasks.filter(t => t.scheduledAt === date)
 }
 
