@@ -4,7 +4,7 @@ import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "../compone
 import { useSavedata } from "../store";
 import { buildTaskTree } from "../lib/taskUtils";
 import { TaskTree } from "../components/Schedule/TaskTree";
-import type { Session, Task } from "../type";
+import type {Task } from "../type";
 import { DragDropProvider, DragOverlay  } from '@dnd-kit/react'
 import { Calendar } from "../components/ui/calendar";
 import { calcEndAt, isTimeConflict, SLOT_HEIGHT } from "../lib/scheduleUtils";

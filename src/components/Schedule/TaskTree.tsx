@@ -45,7 +45,6 @@ type CardProps = {
     selectedTask: (task:Task) =>void
 }
 function TaskCard({node,isSelectedDate,selectedTask}:CardProps){
-    const {children,...task} = node;
     return(
 
         <Card key={node.id}>

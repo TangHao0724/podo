@@ -4,21 +4,22 @@ import type { TodaySession } from '../lib/timerUtils'
 
 type TimerPhase = 'idle' | 'working' | 'paused' | 'resting' | 'done'
 
-type TimerState = {
-  phase: TimerPhase
-  remainSec: number      // 主計時剩餘秒數
-  stopRemainSec: number  // 暫停倒數剩餘秒數
-  stopUsed: number       // 已用暫停次數
-  sessionIndex: number   // 目前第幾個 session
-}
+// type TimerState = {
+//   phase: TimerPhase
+//   remainSec: number      // 主計時剩餘秒數
+//   stopRemainSec: number  // 暫停倒數剩餘秒數
+//   stopUsed: number       // 已用暫停次數
+//   sessionIndex: number   // 目前第幾個 session
+// }
 export function useTimer(sessions: TodaySession[], initialIndex: number) {
   const [phase, setPhase] = useState<TimerPhase>('idle')
   const [remainSec, setRemainSec] = useState(0)
   const [stopRemainSec, setStopRemainSec] = useState(0)
   const [stopUsed, setStopUsed] = useState(0)
-  const [sessionIndex, setSessionIndex] = useState(initialIndex)
+  const [sessionIndex, setSessionIndex] = useState(0);
 
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  setSessionIndex(initialIndex);
   const current = sessions[sessionIndex]
 
   const clearTimer = () => {
