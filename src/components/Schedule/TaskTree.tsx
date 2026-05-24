@@ -1,11 +1,12 @@
 import type { Task, TaskNode } from "../../type"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../ui/accordion"
+import { Button } from "../ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card"
 import { useDraggable } from '@dnd-kit/react'
-
+import { RiAddFill } from "react-icons/ri";
 type TreeProps = {
     nodes : TaskNode[]
-    isSelectedDate :boolean,
+    isSelectedDate :boolean ,
     selectedTask: (task:Task) =>void
 }
 export function TaskTree({nodes,isSelectedDate,selectedTask}:TreeProps){
@@ -18,7 +19,12 @@ export function TaskTree({nodes,isSelectedDate,selectedTask}:TreeProps){
         </>
     )
 }
-function DraggableChild({ task }: { task: Task }) {
+type DraggableChildProps = {
+    task : Task,
+    isSelectedDate : boolean,
+    selectedTask: (task:Task) =>void
+}
+function DraggableChild({ task ,isSelectedDate, selectedTask}: DraggableChildProps) {
   const { children, ...pureTask } = task as TaskNode
   const { ref } = useDraggable({
     id: pureTask.id,
@@ -29,7 +35,7 @@ function DraggableChild({ task }: { task: Task }) {
     <div ref={ref} className="flex flex-row items-center gap-2 p-2 cursor-grab">
       <h3>{pureTask.title}</h3>
       <span>{`${pureTask.sessions.length} / ${pureTask.estimatedSessions}`}</span>
-      {task.scheduledAt && <span>{task.scheduledAt}</span>}
+      {isSelectedDate && (<Button size="icon-xs" onClick={()=>{selectedTask(task)}}><RiAddFill /></Button>)}
     </div>
   )
 }
@@ -54,7 +60,7 @@ function TaskCard({node,isSelectedDate,selectedTask}:CardProps){
                     <AccordionContent>
                         {node.children.length > 0 
                         ? node.children.map((i) => (
-                            <DraggableChild key={i.id} task={i} />
+                            <DraggableChild key={i.id} task={i} isSelectedDate ={isSelectedDate} selectedTask={(task)=>{selectedTask(task)}}/>
                         ))
                         :(
                             <div className="w-max p-2 flex flex-row m-4">

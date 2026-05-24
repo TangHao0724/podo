@@ -21,7 +21,7 @@ export function BottomNav({ current, onChange ,canStart}: Props) {
         <Button 
             size="lg" 
             onClick={() => onChange("timer")} 
-            disabled={canStart}
+            disabled={!canStart}
         >
             開始計時
       </Button>
